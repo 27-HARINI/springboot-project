@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hero Powers</title>
+
+  <style>
+    body{
+      font-family:Arial, sans-serif;
+      margin-top:100px;
+      background-color:#f0f8ff;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🦸 HERO AND THEIR SUPER POWERS 😎</h1>
+
+<form id="heroForm">
+  Name:<input id="name">
+  Power:<input id="power">
+  <button type="Submit">Add</button>
+</form>
+<h2>Heroes</h2>
+<ul id="heroList"></ul>
+<script>
+  const form = document.getElementById("heroForm");
+  const list=document.getElementById("heroList");
+  fetch("/heros")
+  .then(res => res.json())
+  .then(data => data.forEach(h => addHero(h)));
+  form.addEventListener("submit", e => {e.preventDefault();
+  const hero={ name:document.getElementById("name").value,power:document.getElementById("power").value};
+
+  fetch("/heros",{
+    method:"POST", headers:{"content-Type":"application/json"}, body:JSON.stringify(hero)
+    })
+    .then(res => res.json())
+          .then(h=> addHero(h));
+    form.reset();
+   });
+
+  function addHero(hero){
+    const li= document.createElement("li");
+    li.textContent=hero.name +" - " +hero.power;
+    list.appendChild(li);
+  }
+</script>
+</body>
+</html>

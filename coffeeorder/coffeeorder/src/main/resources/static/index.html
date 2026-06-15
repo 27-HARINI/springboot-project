@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coffee Order</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right,#f7d794,#f3a683);
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .container{
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px gray;
+        }
+
+        h2{
+            color: brown;
+        }
+
+        input,select{
+            width: 80%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+        }
+
+        button{
+            background-color: brown;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: darkred;
+        }
+
+        #result{
+            color: purple;
+            margin-top: 20px;
+        }
+
+        ul{
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li{
+            background: #fff3cd;
+            margin: 5px;
+            padding: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<marquee style="background-color:goldenrod;color:red;padding:10px;">
+    ☕ ESPRESSO | MOCHA | IRISH COFFEE | TURKISH COFFEE | LATTE | AMERICANO ☕
+</marquee>
+
+<div class="container">
+
+    <h2>☕ PLACE YOUR COFFEE ORDER ☕</h2>
+
+    <input type="text" id="name" placeholder="Enter Your Name">
+
+    <br>
+
+    <select id="coffee">
+        <option>Espresso</option>
+        <option>Latte</option>
+        <option>Mocha</option>
+        <option>Cappuccino</option>
+    </select>
+
+    <br>
+
+    <button onclick="orderCoffee()">Place Order</button>
+
+    <h3 id="result"></h3>
+
+    <h3>Order History</h3>
+    <ul id="list"></ul>
+
+</div>
+
+<script>
+
+    function orderCoffee()
+    {
+        let name = document.getElementById("name").value;
+        let coffee = document.getElementById("coffee").value;
+
+        document.getElementById("result").innerHTML =
+            "✅ Hi <b>" + name + "</b>,<br>Your <b>" +
+            coffee + "</b> coffee order has been placed successfully!";
+
+        fetch("/coffee/" + coffee, {
+            method: "POST"
+        })
+            .then(res => res.text())
+            .then(data => {
+                console.log(data);
+                loadOrders();
+            })
+            .catch(err => console.error(err));
+    }
+
+    function loadOrders()
+    {
+        fetch("/coffee")
+            .then(res => res.json())
+            .then(orders => {
+
+                const list = document.getElementById("list");
+                list.innerHTML = "";
+
+                orders.forEach(order => {
+                    const li = document.createElement("li");
+                    li.textContent = order;
+                    list.appendChild(li);
+                });
+            })
+            .catch(err => console.error(err));
+    }
+
+    window.onload = loadOrders;
+
+</script>
+
+</body>
+</html>

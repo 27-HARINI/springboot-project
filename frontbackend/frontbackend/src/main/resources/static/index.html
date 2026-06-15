@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+
+    <style>
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:#f0f0f0;
+            font-family:Arial, sans-serif;
+        }
+
+        .calculator{
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.2);
+            width:400px;
+            text-align:center;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin:10px 0;
+            font-size:18px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        .buttons{
+            display:grid;
+            grid-template-columns:repeat(5,1fr);
+            gap:10px;
+            margin-top:15px;
+        }
+
+        button{
+            padding:12px;
+            font-size:16px;
+            background:palegreen;
+            border:1px solid green;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:lightgreen;
+        }
+
+        #res{
+            margin-top:20px;
+            color:#333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <h2>Scientific Calculator</h2>
+
+    <input id="num1" type="number" placeholder="Enter Number 1">
+    <input id="num2" type="number" placeholder="Enter Number 2">
+
+    <div class="buttons">
+        <button onclick="add()">+</button>
+        <button onclick="sub()">-</button>
+        <button onclick="mul()">×</button>
+        <button onclick="div()">÷</button>
+        <button onclick="pow()">POW</button>
+
+        <button onclick="sin()">SIN</button>
+        <button onclick="cos()">COS</button>
+        <button onclick="tan()">TAN</button>
+        <button onclick="sqrt()">√</button>
+        <button onclick="log()">LOG</button>
+        <button onclick="spiral()">Spiral</button>
+    </div>
+
+    <h2 id="res">Result</h2>
+</div>
+
+<script>
+
+    async function spiral() {
+        const response = await fetch(`http://localhost:2727/matrix/spiral`);
+        const res = await response.text();
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+    async function add() {
+        const n1 = document.getElementById("num1").value;
+        const n2 = document.getElementById("num2").value;
+
+        const response = await fetch(`http://localhost:2727/calc/add/${n1}/${n2}`);
+        const res = await response.text();
+
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+    async function sub() {
+        const n1 = document.getElementById("num1").value;
+        const n2 = document.getElementById("num2").value;
+
+        const response = await fetch(`http://localhost:2727/calc/sub/${n1}/${n2}`);
+        const res = await response.text();
+
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+    async function mul() {
+        const n1 = document.getElementById("num1").value;
+        const n2 = document.getElementById("num2").value;
+
+        const response = await fetch(`http://localhost:8080/calc/mul/${n1}/${n2}`);
+        const res = await response.text();
+
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+    async function div() {
+        const n1 = document.getElementById("num1").value;
+        const n2 = document.getElementById("num2").value;
+
+        const response = await fetch(`http://localhost:2727/calc/div/${n1}/${n2}`);
+        const res = await response.text();
+
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+    async function pow() {
+        const n1 = document.getElementById("num1").value;
+        const n2 = document.getElementById("num2").value;
+
+        const response = await fetch(`http://localhost:2727/calc/pow/${n1}/${n2}`);
+        const res = await response.text();
+
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+    async function sqrt() {
+        const n1 = document.getElementById("num1").value;
+
+        const response = await fetch(`http://localhost:2727/calc/sqrt/${n1}`);
+        const res = await response.text();
+
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+    async function sin() {
+        const n1 = document.getElementById("num1").value;
+
+        const response = await fetch(`http://localhost:8080/calc/sin/${n1}`);
+        const res = await response.text();
+
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+    async function cos() {
+        const n1 = document.getElementById("num1").value;
+
+        const response = await fetch(`http://localhost:2727/calc/cos/${n1}`);
+        const res = await response.text();
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+    async function tan() {
+        const n1 = document.getElementById("num1").value;
+
+        const response = await fetch(`http://localhost:2727/calc/tan/${n1}`);
+        const res = await response.text();
+
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+    async function log() {
+        const n1 = document.getElementById("num1").value;
+
+        const response = await fetch(`http://localhost:2727/calc/log/${n1}`);
+        const res = await response.text();
+
+        document.getElementById("res").textContent = "Result : " + res;
+    }
+
+</script>
+</body>
+</html>
